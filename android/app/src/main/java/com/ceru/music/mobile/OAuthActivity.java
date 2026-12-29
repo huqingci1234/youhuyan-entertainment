@@ -51,7 +51,7 @@ public class OAuthActivity extends AppCompatActivity {
         back.setTextColor(Color.rgb(40, 64, 52));
         back.setOnClickListener(v -> { setResult(RESULT_CANCELED); finish(); });
         TextView title = new TextView(this);
-        title.setText("登录澜音");
+        title.setText("登录尤湖沿娱乐");
         title.setTextSize(17);
         title.setGravity(Gravity.CENTER);
         title.setTextColor(Color.rgb(24, 45, 34));
