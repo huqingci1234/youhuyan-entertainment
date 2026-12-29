@@ -21,6 +21,9 @@ jobs:
   release:
     runs-on: ubuntu-latest
     timeout-minutes: 40
+    env:
+      VERSION_NAME: ${{ inputs.version_name }}
+      VERSION_CODE: ${{ inputs.version_code }}
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -77,8 +80,6 @@ jobs:
 
       - name: Set release version
         env:
-          VERSION_NAME: ${{ inputs.version_name }}
-          VERSION_CODE: ${{ inputs.version_code }}
         run: |
           python3 - <<'PY'
           import os, re
@@ -105,10 +106,11 @@ jobs:
       - name: Verify APK signature
         run: |
           APK="android/app/build/outputs/apk/release/app-release.apk"
-          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          APKSIGNER="$(find "$SDK_ROOT/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
           "$APKSIGNER" verify --print-certs "$APK"
           mkdir -p release-output
-          cp "$APK" "release-output/Youhuyan-Entertainment-v${{ inputs.version_name }}.apk"
+          cp "$APK" "release-output/Youhuyan-Entertainment-v$VERSION_NAME.apk"
 
       - name: Upload signed APK artifact
         uses: actions/upload-artifact@v4
@@ -121,7 +123,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v${{ inputs.version_name }}"
+          TAG="v$VERSION_NAME"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" release-output/*.apk --clobber
           else
