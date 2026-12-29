@@ -98,14 +98,20 @@ jobs:
 
           const releasePath = 'scripts/release.mjs';
           let release = fs.readFileSync(releasePath, 'utf8');
+          const releaseStart = release.indexOf('function nextMobileVersion(version) {');
+          const releaseEnd = release.indexOf('\\nfunction segments', releaseStart);
           const newNext = [
             'function nextMobileVersion(version) {',
             '  const match = version.match(/^(.*?)(?:-mobile\\.(\\d+))?$/)',
             "  if (!match) fail('无法从当前版本 ' + version + ' 生成下一版本')",
             "  return match[2] ? match[1] + '-mobile.' + (Number(match[2]) + 1) : version + '-mobile.1'",
-            '}'
+            '}',
+            ''
           ].join('\\n');
-          release = release.replace(/function nextMobileVersion\\(version\\) \\{[\\s\\S]*?\\n\\}/, newNext)
+          if (releaseStart >= 0 && releaseEnd > releaseStart) {
+            release = release.slice(0, releaseStart) + newNext + release.slice(releaseEnd + 1);
+          }
+          release = release
             .replace("log('=== 澜音手机版发版 ===')", "log('=== 尤湖沿娱乐 Android 发版 ===')")
             .replace("CeruMusic-Mobile-${tag}.apk", "Youhuyan-Entertainment-${tag}.apk")
             .replace("澜音 · CeruMusic 手机版 ${tag}", "尤湖沿娱乐 ${tag}")
