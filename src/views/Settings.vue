@@ -35,6 +35,8 @@ const REPO_URL = 'https://github.com/huqingci1234/youhuyan-entertainment'
 const UPSTREAM_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'
 const LICENSE_URL = 'https://github.com/huqingci1234/youhuyan-entertainment/blob/main/LICENSE'
 const AUTHOR_URL = 'https://space.bilibili.com/2046013021'
+const REWARD_CODE_URL = '/reward.png'
+const showRewardCode = ref(false)
 
 const downloads = computed(() => downloadSummary())
 const cloudCount = computed(
@@ -1334,6 +1336,15 @@ async function resetSettings(): Promise<void> {
             <span v-if="updateState.hasUpdate" class="reddot" />
             <Icon name="chevron" :size="14" />
           </button>
+ 
+          <button class="settingrow tap" @click="showRewardCode = true">
+            <span class="ico"><Icon name="heart" :size="15" /></span>
+            <div class="body">
+              <div class="lab">赞赏支持</div>
+              <div class="sub">感谢支持尤湖沿娱乐 · 查看华明辉赞赏码</div>
+            </div>
+            <Icon name="chevron" :size="14" />
+          </button>
         </div>
       </section>
 
@@ -1367,6 +1378,27 @@ async function resetSettings(): Promise<void> {
       @close="closePicker"
       @pick="applyPick"
     />
+
+
+    <Teleport to="body">
+      <transition name="sheet-pop">
+        <div v-if="showRewardCode" class="reward-mask" @click.self="showRewardCode = false">
+          <section class="reward-dialog" role="dialog" aria-modal="true" aria-label="赞赏支持">
+            <header class="reward-head">
+              <div>
+                <div class="reward-title">赞赏支持</div>
+                <div class="reward-sub">感谢你对尤湖沿娱乐的支持</div>
+              </div>
+              <button class="iconbtn quiet" aria-label="关闭" @click="showRewardCode = false">
+                <Icon name="close" :size="18" />
+              </button>
+            </header>
+            <img class="reward-image" :src="REWARD_CODE_URL" alt="华明辉赞赏码" />
+            <p class="reward-caption">华明辉赞赏码</p>
+          </section>
+        </div>
+      </transition>
+    </Teleport>
 
     <!-- 字体选择面板 · 风格 B 黑胶：预览卡 + 折叠的已导入字体 + 底部导入按钮 -->
     <Teleport to="body">
@@ -1461,6 +1493,14 @@ async function resetSettings(): Promise<void> {
 </template>
 
 <style scoped>
+.reward-mask { position: fixed; inset: 0; z-index: 1200; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(0,0,0,.58); backdrop-filter: blur(8px); }
+.reward-dialog { width: min(100%, 420px); max-height: min(88vh, 760px); overflow: auto; padding: 20px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); box-shadow: 0 24px 80px rgba(0,0,0,.28); }
+.reward-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.reward-title { font-size: 17px; font-weight: 700; color: var(--ink); }
+.reward-sub { margin-top: 4px; font-size: 12px; color: var(--ink-4); }
+.reward-image { display: block; width: 100%; max-height: 62vh; object-fit: contain; border-radius: 12px; background: #fff; }
+.reward-caption { margin: 12px 0 0; text-align: center; font-size: 13px; color: var(--ink-3); }
+
 .navrow {
   display: flex;
   align-items: center;
