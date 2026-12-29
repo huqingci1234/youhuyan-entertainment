@@ -20,6 +20,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Fast-forward to latest main
+        run: git pull --ff-only origin main
+
       - name: Clone upstream source
         run: |
           git clone --depth 1 https://github.com/zeroyong/CeruMusic-Mobile-Plus.git /tmp/upstream
