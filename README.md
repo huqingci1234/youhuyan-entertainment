@@ -163,3 +163,11 @@
 - Android Debug APK：GitHub Actions 已成功构建并上传测试产物。
 - 当前测试 APK 使用 CI 临时调试签名，仅用于安装验证；后续正式版必须配置稳定的正式签名密钥。由于调试密钥不会跨 CI 运行保留，正式版不能保证覆盖安装该测试包。
 - 尚未发布正式 Release；图标、启动页、登录回调与剩余界面品牌信息仍需逐项检查。
+
+
+## 上游来源
+
+- Android 上游：zeroyong/CeruMusic-Mobile-Plus
+- 原始项目：timeshiftsauce/CeruMusic
+- 上游导入 commit：7388d95fa93cf41e626766da06f42989dbeb2183
+- 原始上游说明：见 [UPSTREAM_README.md](UPSTREAM_README.md) 与 [UPSTREAM_LICENSE](UPSTREAM_LICENSE)。
