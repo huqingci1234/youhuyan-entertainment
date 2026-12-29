@@ -115,6 +115,12 @@ jobs:
             .replace('澜音plus 歌词效果', '尤湖沿娱乐 歌词效果');
           fs.writeFileSync(settingsPath, settings);
 
+          const manifestPath = 'android/app/src/main/AndroidManifest.xml';
+          let manifest = fs.readFileSync(manifestPath, 'utf8')
+            .replace('android:name="lyricon_module_author" android:value="CeruMusic Mobile"', 'android:name="lyricon_module_author" android:value="尤湖沿娱乐"')
+            .replace('android:name="lyricon_module_description" android:value="澜音歌词共享"', 'android:name="lyricon_module_description" android:value="尤湖沿娱乐歌词共享"');
+          fs.writeFileSync(manifestPath, manifest);
+
           const updatePath = 'src/views/Update.vue';
           let update = fs.readFileSync(updatePath, 'utf8')
             .replace("const REPO_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'", "const REPO_URL = 'https://github.com/huqingci1234/youhuyan-entertainment'")
