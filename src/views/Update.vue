@@ -19,7 +19,7 @@ import {
 import { MIRRORS } from '@/core/update-mirror'
 
 const router = useRouter()
-const REPO_URL = 'https://github.com/huqingci1234/youhuyan-entertainment'
+const REPO_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'
 
 /** 下载加速：正在挑主用 / 备用线路 */
 const mirrorPicker = ref<'primary' | 'backup' | null>(null)
@@ -170,8 +170,8 @@ onMounted(() => {
         <div class="hero-top">
           <div class="appicon">澜</div>
           <div class="appmeta">
-            <div class="appname">尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT</div>
-            <div class="appsub">Android · 音源插件播放器</div>
+            <div class="appname">澜音 · CeruMusic</div>
+            <div class="appsub">Android · 插件协议 v2.0</div>
           </div>
           <span class="chipbadge">{{ updateState.hasUpdate ? '可更新' : '稳定版' }}</span>
         </div>
@@ -349,13 +349,13 @@ onMounted(() => {
           <div class="body">
             <div class="lab">应用名称</div>
           </div>
-          <span class="val">尤湖沿娱乐</span>
+          <span class="val">澜音 CeruMusic 手机版</span>
         </div>
         <a class="settingrow linkrow" :href="REPO_URL" target="_blank" rel="noreferrer">
           <span class="ico"><Icon name="link" :size="15" /></span>
           <div class="body">
             <div class="lab">开源地址</div>
-            <div class="sub">GitHub · huqingci1234/youhuyan-entertainment</div>
+            <div class="sub">GitHub · zeroyong/CeruMusic-Mobile-Plus</div>
           </div>
           <Icon name="chevron" :size="14" />
         </a>

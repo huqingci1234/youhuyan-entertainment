@@ -159,7 +159,7 @@ export function logCounts(): { total: number; errors: number; warns: number } {
 
 export function buildLogReport(meta: Record<string, string | number>): string {
   const lines: string[] = []
-  lines.push('尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT 运行日志')
+  lines.push('澜音 · CeruMusic 手机版 运行日志')
   lines.push('='.repeat(42))
   for (const [key, value] of Object.entries(meta)) {
     lines.push(`${key}: ${value}`)
@@ -236,7 +236,7 @@ export function setVerboseConsoleCapture(enabled: boolean): void {
 
 /** Directory.Documents maps to Environment.DIRECTORY_DOCUMENTS on Android. */
 const LOG_FILE_DIR = Directory.Documents
-const LOG_FILE_NAME = '尤湖沿娱乐-日志.md'
+const LOG_FILE_NAME = '澜音plus-日志.md'
 /** Human-readable absolute path shown in the UI / used by the lead to read. */
 export const LOG_FILE_DISPLAY_PATH = `/sdcard/Documents/${LOG_FILE_NAME}`
 const MAX_FILE_BYTES = 2 * 1024 * 1024
@@ -282,7 +282,7 @@ async function ensureHeader(): Promise<void> {
   if (fileHeaderWritten) return
   fileHeaderWritten = true
   const header = [
-    '# 尤湖沿娱乐 运行日志',
+    '# 澜音plus 运行日志',
     '',
     '> 由 Logs.vue「写入本地文件」开关自动生成。每行一条日志，用 Obsidian 打开即可阅读。',
     '',
@@ -311,7 +311,7 @@ async function trimFileIfNeeded(): Promise<void> {
     await Filesystem.writeFile({
       path: LOG_FILE_NAME,
       directory: LOG_FILE_DIR,
-      data: `# 尤湖沿娱乐 运行日志（已自动截断，仅保留最近 1000 行）\n\n${kept}`,
+      data: `# 澜音plus 运行日志（已自动截断，仅保留最近 1000 行）\n\n${kept}`,
       encoding: Encoding.UTF8
     })
   } catch {
@@ -406,7 +406,7 @@ export function flushLogFile(): void {
  * info 级日志（MF 适配层加载、comments provider 被调用）走
  * core.log.info → sandbox console.info → 宿主 console.info → 无人捕获 → 丢失，
  * 导致真机日志里相关计数恒为 0。现已把 console.info / console.log /
- * console.debug 一并纳入捕获，worker 侧日志才能落进 /sdcard/Documents/尤湖沿娱乐-日志.md。
+ * console.debug 一并纳入捕获，worker 侧日志才能落进 /sdcard/Documents/澜音plus-日志.md。
  */
 export function installLogCapture(): void {
   if (installed) return

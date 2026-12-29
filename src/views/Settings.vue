@@ -31,9 +31,9 @@ import { audioCacheSize, clearAudioCache } from '@/core/cache/audioCache'
 const router = useRouter()
 const route = useRoute()
 const appVersion = __APP_VERSION__
-const REPO_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'
-const UPSTREAM_URL = 'https://github.com/timeshiftsauce/CeruMusic'
-const LICENSE_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus/blob/main/LICENSE'
+const REPO_URL = 'https://github.com/huqingci1234/youhuyan-entertainment'
+const UPSTREAM_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'
+const LICENSE_URL = 'https://github.com/huqingci1234/youhuyan-entertainment/blob/main/LICENSE'
 const AUTHOR_URL = 'https://space.bilibili.com/2046013021'
 
 const downloads = computed(() => downloadSummary())
@@ -1279,8 +1279,8 @@ async function resetSettings(): Promise<void> {
           <div v-if="show('about:scope')" class="settingrow tall">
             <img class="logo" src="/logo.png" alt="" />
             <div class="body">
-              <div class="lab">澜音 · CeruMusic 手机版</div>
-              <div class="sub">插件协议 v2.0 · Android</div>
+              <div class="lab">尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT</div>
+              <div class="sub">基于 CeruMusic Mobile Plus 二次开发 · Android</div>
             </div>
             <span class="val">{{ appVersion }}</span>
           </div>
@@ -1289,7 +1289,7 @@ async function resetSettings(): Promise<void> {
             <span class="ico"><Icon name="link" :size="15" /></span>
             <div class="body">
               <div class="lab">开源地址</div>
-              <div class="sub">GitHub · zeroyong/CeruMusic-Mobile-Plus</div>
+              <div class="sub">GitHub · huqingci1234/youhuyan-entertainment</div>
             </div>
             <Icon name="chevron" :size="14" />
           </a>
@@ -1313,7 +1313,7 @@ async function resetSettings(): Promise<void> {
           <a class="settingrow linkrow" :href="AUTHOR_URL" target="_blank" rel="noreferrer">
             <span class="ico"><Icon name="user" :size="15" /></span>
             <div class="body">
-              <div class="lab">作者</div>
+              <div class="lab">上游作者</div>
               <div class="sub">躬行小舟 · B站主页</div>
             </div>
             <Icon name="chevron" :size="14" />
@@ -1392,7 +1392,7 @@ async function resetSettings(): Promise<void> {
                   <span class="fs-lyric">歌声与月光</span>
                 </div>
                 <div class="fs-sample-sub">
-                  字体预览 · 澜音plus 歌词效果
+                  字体预览 · 尤湖沿娱乐 歌词效果
                   <span v-if="previewingId" class="fs-preview-tag">预览中 · 未应用</span>
                 </div>
                 <div class="fs-sample-ui">点下方字体只看预览，点右侧「应用」才生效到整个 APP</div>
