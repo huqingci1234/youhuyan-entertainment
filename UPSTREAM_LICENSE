@@ -1,0 +1,21 @@
+<!--
+本项目为 timeshiftsauce/CeruMusic v2.3.1 的二次开发版本，遵循原项目协议。
+
+本仓库（澜音plus / CeruMusic-Mobile-Plus）是 timeshiftsauce/CeruMusic v2.3.1
+Android 移植版的二次开发，协议与上游保持一致：GNU Affero General Public License v3.0。
+上游项目：https://github.com/timeshiftsauce/CeruMusic （原作者：时迁酱）
+本仓库作者：躬行小舟
+-->
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+This project is licensed under the GNU Affero General Public License v3.0.
+
+Full license text:
+https://www.gnu.org/licenses/agpl-3.0.txt
+
+Copyright (C) 2026 时迁酱（原项目 timeshiftsauce/CeruMusic）
+Copyright (C) 2026 躬行小舟（澜音plus 二次开发版本）
+
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see https://www.gnu.org/licenses/.

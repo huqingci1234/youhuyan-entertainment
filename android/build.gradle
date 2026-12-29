@@ -1,0 +1,50 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.1'
+        classpath 'com.google.gms:google-services:4.4.0'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // 本机只装了 build-tools 35.0.0；统一覆盖子模块（capacitor-*）的默认 34，
+    // 避免 Gradle 去下载未接受 license 的 build-tools;34.0.0。
+    plugins.withId('com.android.library') {
+        android {
+            buildToolsVersion '35.0.0'
+            compileSdk 35
+        }
+    }
+    plugins.withId('com.android.application') {
+        android {
+            buildToolsVersion '35.0.0'
+        }
+    }
+    // 统一 androidx.core 版本：本机已缓存 1.13.1，避免子模块去联网拉 1.9.0/1.17。
+    configurations.all {
+        resolutionStrategy {
+            force 'androidx.core:core:1.13.1'
+            force 'androidx.core:core-ktx:1.13.1'
+            force 'com.squareup.okio:okio:2.9.0'
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

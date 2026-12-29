@@ -24,8 +24,8 @@
 
 - [x] 创建独立公开 GitHub 仓库
 - [x] 确认独立 Android applicationId
-- [ ] 导入并核对上游完整源码
-- [ ] 保留并核对上游许可证、版权和第三方声明
+- [x] 导入上游源码（保留上游原始 README 与 LICENSE 备查）
+- [x] 保留上游 LICENSE 与 README；正式发布前仍需逐项核对第三方声明
 - [ ] 修改应用名称、图标、启动页和品牌信息
 - [ ] 检查插件市场与插件兼容性
 - [ ] 配置独立 Android 构建
@@ -35,3 +35,11 @@
 ## 免责声明
 
 本项目提供播放器与插件运行框架，不托管或分发未经授权的音乐内容。用户应确保自行安装、使用的插件及内容来源合法合规。
+
+
+## 上游来源
+
+- Android 上游：zeroyong/CeruMusic-Mobile-Plus
+- 原始项目：timeshiftsauce/CeruMusic
+- 上游导入 commit：7388d95fa93cf41e626766da06f42989dbeb2183
+- 原始上游说明：见 [UPSTREAM_README.md](UPSTREAM_README.md) 与 [UPSTREAM_LICENSE](UPSTREAM_LICENSE)。

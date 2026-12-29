@@ -1,0 +1,28 @@
+node_modules/
+dist/
+scripts/smoke.png
+public/plugin-runtime/
+.mimosa/
+**/.mimosa/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/ceru-mobile.keystore
+android/keystore.properties
+# 签名密钥一律不入库（开源仓库不包含任何 keystore/jks）
+android/keystore/
+*.keystore
+*.jks
+android/local.properties
+*.apk
+# release.sh 默认输出目录（APK 与版本管理.md 产物，不入库）
+out/
+.DS_Store
+debug-check.mjs
+scripts/test-ktv-artist.mjs
+scripts/test-real-chain.mjs
+scripts/test-real-source.mjs
+scripts/test-fixes-v2.mjs
