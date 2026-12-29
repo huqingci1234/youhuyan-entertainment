@@ -96,6 +96,23 @@ jobs:
             .replace("'CeruMusic-Mobile/' + updateState.currentVersion", "'Youhuyan-Entertainment/' + updateState.currentVersion");
           fs.writeFileSync(updaterPath, updater);
 
+          const indexPath = 'index.html';
+          let indexHtml = fs.readFileSync(indexPath, 'utf8')
+            .replace('<title>澜音plus</title>', '<title>尤湖沿娱乐</title>');
+          fs.writeFileSync(indexPath, indexHtml);
+
+          const settingsPath = 'src/views/Settings.vue';
+          let settings = fs.readFileSync(settingsPath, 'utf8')
+            .replace("const REPO_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'", "const REPO_URL = 'https://github.com/huqingci1234/youhuyan-entertainment'")
+            .replace("const UPSTREAM_URL = 'https://github.com/timeshiftsauce/CeruMusic'", "const UPSTREAM_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus'")
+            .replace("const LICENSE_URL = 'https://github.com/zeroyong/CeruMusic-Mobile-Plus/blob/main/LICENSE'", "const LICENSE_URL = 'https://github.com/huqingci1234/youhuyan-entertainment/blob/main/LICENSE'")
+            .replace('澜音 · CeruMusic 手机版', '尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT')
+            .replace('插件协议 v2.0 · Android', '基于 CeruMusic Mobile Plus 二次开发 · Android')
+            .replace('GitHub · zeroyong/CeruMusic-Mobile-Plus', 'GitHub · huqingci1234/youhuyan-entertainment')
+            .replace('<div class="lab">作者</div>', '<div class="lab">上游作者</div>')
+            .replace('澜音plus 歌词效果', '尤湖沿娱乐 歌词效果');
+          fs.writeFileSync(settingsPath, settings);
+
           const gradlePropsPath = 'android/gradle.properties';
           let gradleProps = fs.readFileSync(gradlePropsPath, 'utf8');
           gradleProps = gradleProps.split(/\r?\n/)
