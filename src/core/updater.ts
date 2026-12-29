@@ -19,7 +19,7 @@ import {
  * 应用内更新：读取本仓库的 GitHub Release，和当前版本比较，
  * 下载 APK 后交给系统安装器覆盖安装（同一签名）。
  */
-const REPO = 'huqingci1234/youhuyan-entertainment'
+const REPO = 'zeroyong/CeruMusic-Mobile-Plus'
 const API_PATH = `/repos/${REPO}/releases/latest`
 const STORAGE_KEY = 'ceru.update.v1'
 const CHECK_INTERVAL = 12 * 60 * 60 * 1000
@@ -154,8 +154,8 @@ async function notifyUpdate(release: ReleaseInfo): Promise<void> {
   if (!Capacitor.isNativePlatform()) return
   try {
     await External.notifyUpdate({
-      title: `尤湖沿娱乐 ${release.tag} 可用`,
-      body: '尤湖沿娱乐有新版本，点按查看更新内容并安装'
+      title: `澜音 ${release.tag} 可用`,
+      body: '点按查看更新内容并安装'
     })
   } catch {}
 }
@@ -171,7 +171,7 @@ async function fetchLatestRelease(): Promise<{ status: number; data: any }> {
         headers: {
           Accept: 'application/vnd.github+json',
           'X-GitHub-Api-Version': '2022-11-28',
-          'User-Agent': 'Youhuyan-Entertainment/' + updateState.currentVersion
+          'User-Agent': 'CeruMusic-Mobile/' + updateState.currentVersion
         },
         responseType: 'json'
       })
