@@ -4,11 +4,16 @@ on:
   push:
     paths:
       - "src/**"
+      - "public/**"
+      - "scripts/**"
       - "android/**"
       - "package.json"
       - "package-lock.json"
+      - "index.html"
+      - "vite.config.ts"
+      - "tsconfig.json"
       - "capacitor.config.ts"
-      - ".github/workflows/android-build.yml"
+      - ".github/workflows/**"
   workflow_dispatch:
 
 permissions:
