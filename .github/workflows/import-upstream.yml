@@ -2,8 +2,6 @@ name: Import upstream and brand for Youhuyan
 
 on:
   push:
-    paths:
-      - ".github/workflows/import-upstream.yml"
   workflow_dispatch:
 
 permissions:
