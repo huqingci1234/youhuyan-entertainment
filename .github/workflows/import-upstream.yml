@@ -86,6 +86,14 @@ jobs:
             .replace('<string name="title_activity_main">澜音plus</string>', '<string name="title_activity_main">尤湖沿娱乐</string>')
             .replace('<string name="package_name">com.ceru.music.mobile.plus</string>', '<string name="package_name">com.youhuyan.entertainment</string>');
           fs.writeFileSync(stringsPath, strings);
+
+          const updaterPath = 'src/core/updater.ts';
+          let updater = fs.readFileSync(updaterPath, 'utf8')
+            .replace("const REPO = 'zeroyong/CeruMusic-Mobile-Plus'", "const REPO = 'huqingci1234/youhuyan-entertainment'")
+            .replace("title: `澜音 ${release.tag} 可用`", "title: `尤湖沿娱乐 ${release.tag} 可用`")
+            .replace("body: '点按查看更新内容并安装'", "body: '尤湖沿娱乐有新版本，点按查看更新内容并安装'")
+            .replace("'CeruMusic-Mobile/' + updateState.currentVersion", "'Youhuyan-Entertainment/' + updateState.currentVersion");
+          fs.writeFileSync(updaterPath, updater);
           NODE
 
           python3 - <<'PY'
