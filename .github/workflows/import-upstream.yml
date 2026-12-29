@@ -193,6 +193,46 @@ jobs:
           p.write_text(s, encoding='utf-8')
           PY
 
+      - name: Restore Youhuyan launcher branding after upstream import
+        run: |
+          cat > android/app/src/main/res/drawable-v24/ic_launcher_foreground.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="1200"
+              android:viewportHeight="1200">
+              <path
+                  android:fillColor="#00B578"
+                  android:pathData="M957.362,204.197C728.535,260.695 763.039,192.264 634.41,175.368C451.817,151.501 504.125,315.925 504.125,315.925L630.545,673.497C591.211,654.805 544.287,643.928 494.188,643.928C353.275,643.928 239,729.467 239,834.964C239,940.567 353.137,1026 494.188,1026C635.1,1026 749.375,940.461 749.375,834.964C749.375,832.218 749.237,829.473 749.099,826.727C749.513,825.988 749.789,825.143 750.065,824.087C757.932,789.449 634.272,348.345 634.272,348.345C634.272,348.345 764.971,401.886 860.89,351.936C971.163,294.699 964.953,202.402 957.362,204.197Z" />
+          </vector>
+          XML
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          XML
+          cat > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml <<'XML'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background" />
+              <foreground android:drawable="@drawable/ic_launcher_foreground" />
+          </adaptive-icon>
+          XML
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('android/app/src/main/res/values/colors.xml')
+          s = p.read_text(encoding='utf-8')
+          if 'name="ic_launcher_background"' not in s:
+              s = s.replace('</resources>', '    <color name="ic_launcher_background">#FFFFFF</color>\\n</resources>')
+          p.write_text(s, encoding='utf-8')
+          p = Path('android/app/src/main/java/com/ceru/music/mobile/OAuthActivity.java')
+          s = p.read_text(encoding='utf-8').replace('title.setText("登录澜音");', 'title.setText("登录尤湖沿娱乐");')
+          p.write_text(s, encoding='utf-8')
+          PY
+
       - name: Verify independent package identity
         run: |
           grep -q "com.youhuyan.entertainment" capacitor.config.ts
