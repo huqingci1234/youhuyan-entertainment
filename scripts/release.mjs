@@ -143,7 +143,7 @@ if (compareVersions(version, currentVersion) <= 0) {
 const tag = 'v' + version
 const notesRelative = `docs/release-${tag}.md`
 
-log('=== 尤湖沿娱乐 Android 发版 ===')
+log('=== 澜音手机版发版 ===')
 log(`当前版本：${currentVersion}`)
 log(`目标版本：${version}（${tag}）`)
 log(`发版说明：${notesRelative}`)
@@ -216,7 +216,7 @@ if (!dryRun) {
 
 log('')
 log('--- 生成安装包与校验值 ---')
-const targetApk = path.join(root, `Youhuyan-Entertainment-${tag}.apk`)
+const targetApk = path.join(root, `CeruMusic-Mobile-${tag}.apk`)
 let size = 0
 let sha256 = ''
 if (!dryRun) {
@@ -266,7 +266,7 @@ run(`git push origin ${tag}`)
 log('')
 log('--- 创建 GitHub Release ---')
 run(
-  `gh release create ${tag} "${targetApk}" --title "尤湖沿娱乐 ${tag}" --notes-file "${path.join(root, notesRelative)}"`
+  `gh release create ${tag} "${targetApk}" --title "澜音 · CeruMusic 手机版 ${tag}" --notes-file "${path.join(root, notesRelative)}"`
 )
 
 log('')
@@ -275,5 +275,5 @@ run('npm run build')
 run('npx cap sync android')
 
 log('')
-log(`完成：https://github.com/huqingci1234/youhuyan-entertainment/releases/tag/${tag}`)
+log(`完成：https://github.com/zeroyong/CeruMusic-Mobile-Plus/releases/tag/${tag}`)
 if (sha256) log(`SHA-256：${sha256}`)
