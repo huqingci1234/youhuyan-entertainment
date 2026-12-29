@@ -1,0 +1,37 @@
+# 尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT
+
+尤湖沿娱乐是一个独立的 Android 音乐与音源插件播放器项目，基于公开开源项目进行合规二次开发。
+
+> 当前阶段：项目仓库已建立，正在准备上游源码迁移与品牌适配。此仓库目前不代表已有可安装 APK，也不代表上游代码已经完整导入。
+
+## 项目目标
+
+- 应用名称：尤湖沿娱乐
+- 英文品牌：YOUHUYAN ENTERTAINMENT
+- Android applicationId：`com.youhuyan.entertainment`
+- 独立仓库、应用标识、版本号、构建与 Release 发布流程
+- 保留并持续验证音源插件框架、播放器、歌词、歌单、下载等上游能力
+- 逐步完成尤湖沿品牌图标、启动页、应用名称及界面标识适配
+- 不覆盖或替换「尤湖沿音乐」（`com.youhuyan.music`）
+
+## 上游项目与致谢
+
+本项目计划以 [zeroyong/CeruMusic-Mobile-Plus](https://github.com/zeroyong/CeruMusic-Mobile-Plus) 为主要 Android 上游基础。该项目基于 [timeshiftsauce/CeruMusic](https://github.com/timeshiftsauce/CeruMusic) 移植并二次开发。
+
+上游项目采用 **GNU AGPL-3.0-only**。迁移和修改时将保留原作者版权、许可证及必要的第三方声明；分发修改版本时按 AGPL 要求提供对应完整源代码和许可证信息。具体依赖与资源的许可将在迁移时逐项核对。
+
+## 当前状态
+
+- [x] 创建独立公开 GitHub 仓库
+- [x] 确认独立 Android applicationId
+- [ ] 导入并核对上游完整源码
+- [ ] 保留并核对上游许可证、版权和第三方声明
+- [ ] 修改应用名称、图标、启动页和品牌信息
+- [ ] 检查插件市场与插件兼容性
+- [ ] 配置独立 Android 构建
+- [ ] 构建测试 APK
+- [ ] 建立本项目独立 Release 与更新渠道
+
+## 免责声明
+
+本项目提供播放器与插件运行框架，不托管或分发未经授权的音乐内容。用户应确保自行安装、使用的插件及内容来源合法合规。
