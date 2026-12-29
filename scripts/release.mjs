@@ -48,13 +48,10 @@ function run(command, options = {}) {
 }
 
 function nextMobileVersion(version) {
-  const match = version.match(/^(.*-mobile\.)(\d+)$/)
-  if (!match) {
-    fail(`当前版本 ${version} 不是 x.y.z-mobile.N 格式，请用 --version 指定新版本`)
-  }
-  return match[1] + (Number(match[2]) + 1)
+  const match = version.match(/^(.*?)(?:-mobile\.(\d+))?$/)
+  if (!match) fail('无法从当前版本 ' + version + ' 生成下一版本')
+  return match[2] ? match[1] + '-mobile.' + (Number(match[2]) + 1) : version + '-mobile.1'
 }
-
 function segments(value) {
   return (String(value).replace(/^v/i, '').match(/\d+/g) ?? []).map(Number)
 }
@@ -216,7 +213,7 @@ if (!dryRun) {
 
 log('')
 log('--- 生成安装包与校验值 ---')
-const targetApk = path.join(root, `CeruMusic-Mobile-${tag}.apk`)
+const targetApk = path.join(root, `Youhuyan-Entertainment-${tag}.apk`)
 let size = 0
 let sha256 = ''
 if (!dryRun) {
