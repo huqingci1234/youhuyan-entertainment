@@ -1,0 +1,17 @@
+<!--
+本项目基于 zeroyong/CeruMusic-Mobile-Plus 二次开发。
+该上游项目为 timeshiftsauce/CeruMusic v2.3.1 的 Android 移植二次开发版本，
+原项目及上游作者声明请以对应仓库文件为准。
+
+上游 Android 项目：https://github.com/zeroyong/CeruMusic-Mobile-Plus
+原始项目：https://github.com/timeshiftsauce/CeruMusic
+
+迁移时必须继续保留各上游作者及第三方组件的版权声明。
+-->
+
+SPDX-License-Identifier: AGPL-3.0-only
+
+本项目当前计划遵循上游 AGPL-3.0-only 许可路线。
+完整许可证文本：https://www.gnu.org/licenses/agpl-3.0.txt
+
+注意：在上游源码正式导入前，本文件仅记录预定的许可证路线，不替代上游仓库中的完整版权、许可证及第三方声明。正式发布前须逐项核对并补齐。
