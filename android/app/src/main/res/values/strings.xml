@@ -3,5 +3,5 @@
     <string name="app_name">尤湖沿娱乐</string>
     <string name="title_activity_main">尤湖沿娱乐</string>
     <string name="package_name">com.youhuyan.entertainment</string>
-    <string name="custom_url_scheme">com.ceru.music.mobile.plus</string>
+    <string name="custom_url_scheme">com.youhuyan.entertainment</string>
 </resources>
