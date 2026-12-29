@@ -160,10 +160,10 @@ async function shareLogs(): Promise<void> {
     if (typeof navigator.share === 'function' && typeof File === 'function') {
       const file = new File([text], fileName, { type: 'text/plain' })
       if (!navigator.canShare || navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file], title: '澜音运行日志' })
+        await navigator.share({ files: [file], title: '尤湖沿娱乐运行日志' })
         return
       }
-      await navigator.share({ title: '澜音运行日志', text })
+      await navigator.share({ title: '尤湖沿娱乐运行日志', text })
       return
     }
   } catch (error: any) {
@@ -183,17 +183,17 @@ async function exportLogFile(): Promise<void> {
   try {
     const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem')
     const { data } = await Filesystem.readFile({
-      path: '澜音plus-日志.md',
+      path: '尤湖沿娱乐-日志.md',
       directory: Directory.Documents,
       encoding: Encoding.UTF8
     })
     const text = String(data ?? '')
-    const file = new File([text], '澜音plus-日志.md', { type: 'text/markdown' })
+    const file = new File([text], '尤湖沿娱乐-日志.md', { type: 'text/markdown' })
     if (
       typeof navigator.share === 'function' &&
       (!navigator.canShare || navigator.canShare({ files: [file] }))
     ) {
-      await navigator.share({ files: [file], title: '澜音plus 运行日志' })
+      await navigator.share({ files: [file], title: '尤湖沿娱乐 运行日志' })
       return
     }
     await copyText(text)

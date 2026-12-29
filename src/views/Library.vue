@@ -283,7 +283,7 @@ function openImport(): void {
           <button @click="router.push('/downloads')"><Icon name="download" :size="21" /><span><strong>下载管理</strong><small>已完成 {{ downloaded.length }} 首 · {{ formatBytes(usedBytes) }}</small></span><Icon name="chevron-right" :size="16" /></button>
           <button @click="router.push('/settings')"><Icon name="settings" :size="21" /><span><strong>设置</strong><small>外观、歌词、播放与存储</small></span><Icon name="chevron-right" :size="16" /></button>
           <button @click="router.push('/logs')"><Icon name="scroll-text" :size="21" /><span><strong>运行日志</strong><small>{{ logErrors ? `当前记录中有 ${logErrors} 条错误，可查看诊断` : '查看应用运行与诊断记录' }}</small></span><Icon name="chevron-right" :size="16" /></button>
-          <button @click="showAbout = true"><Icon name="info" :size="21" /><span><strong>关于澜音</strong><small>CeruMusic 手机版 · {{ appVersion }}</small></span><Icon name="chevron-right" :size="16" /></button>
+          <button @click="showAbout = true"><Icon name="info" :size="21" /><span><strong>关于尤湖沿娱乐</strong><small>尤湖沿娱乐 · {{ appVersion }}</small></span><Icon name="chevron-right" :size="16" /></button>
         </div>
       </section>
     </div>
@@ -328,7 +328,7 @@ function openImport(): void {
           </div>
           <div class="sh-form">
             <img class="about-logo" src="/logo.png" alt="" />
-            <div class="about-name">澜音 · CeruMusic 手机版</div>
+            <div class="about-name">尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT</div>
             <p class="sh-sub">
               基于 CeruMusic v2.3.1 移植的 Android 移动端。沿用澜音 v2 插件协议，
               由插件提供音乐信息与播放地址，可按你的操作缓存或下载音乐。
