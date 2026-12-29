@@ -1,0 +1,118 @@
+name: Import upstream and brand for Youhuyan
+
+on:
+  push:
+    paths:
+      - ".github/workflows/import-upstream.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-import-main
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Youhuyan repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Clone upstream source
+        run: |
+          git clone --depth 1 https://github.com/zeroyong/CeruMusic-Mobile-Plus.git /tmp/upstream
+          echo "UPSTREAM_SHA=$(git -C /tmp/upstream rev-parse HEAD)" >> "$GITHUB_ENV"
+
+      - name: Preserve project documents and import source
+        run: |
+          cp README.md /tmp/youhuyan-README.md
+          cp LICENSE /tmp/youhuyan-LICENSE
+          rsync -a --delete \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='README.md' \
+            --exclude='LICENSE' \
+            --exclude='.env' \
+            --exclude='.env.*' \
+            --exclude='*.keystore' \
+            --exclude='*.jks' \
+            --exclude='keystore.properties' \
+            --exclude='google-services.json' \
+            /tmp/upstream/ ./
+          cp /tmp/youhuyan-README.md README.md
+          cp /tmp/youhuyan-LICENSE LICENSE
+          cp /tmp/upstream/README.md UPSTREAM_README.md
+          cp /tmp/upstream/LICENSE UPSTREAM_LICENSE
+
+      - name: Apply independent app identity
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          pkg.name = 'youhuyan-entertainment';
+          pkg.version = '1.0.0';
+          pkg.description = 'YOUHUYAN ENTERTAINMENT - 尤湖沿娱乐 Android player';
+          fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
+
+          const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          lock.name = pkg.name;
+          lock.version = pkg.version;
+          if (lock.packages && lock.packages['']) {
+            lock.packages[''].name = pkg.name;
+            lock.packages[''].version = pkg.version;
+          }
+          fs.writeFileSync('package-lock.json', JSON.stringify(lock, null, 2) + '\n');
+
+          const cap = fs.readFileSync('capacitor.config.ts', 'utf8')
+            .replace("appId: 'com.ceru.music.mobile.plus'", "appId: 'com.youhuyan.entertainment'")
+            .replace("appName: '澜音plus'", "appName: '尤湖沿娱乐'");
+          fs.writeFileSync('capacitor.config.ts', cap);
+
+          const gradlePath = 'android/app/build.gradle';
+          let gradle = fs.readFileSync(gradlePath, 'utf8')
+            .replace('applicationId "com.ceru.music.mobile.plus"', 'applicationId "com.youhuyan.entertainment"')
+            .replace('versionCode 24116', 'versionCode 1')
+            .replace('versionName "2.9.19"', 'versionName "1.0.0"');
+          fs.writeFileSync(gradlePath, gradle);
+
+          const stringsPath = 'android/app/src/main/res/values/strings.xml';
+          let strings = fs.readFileSync(stringsPath, 'utf8')
+            .replace('<string name="app_name">澜音plus</string>', '<string name="app_name">尤湖沿娱乐</string>')
+            .replace('<string name="title_activity_main">澜音plus</string>', '<string name="title_activity_main">尤湖沿娱乐</string>')
+            .replace('<string name="package_name">com.ceru.music.mobile.plus</string>', '<string name="package_name">com.youhuyan.entertainment</string>');
+          fs.writeFileSync(stringsPath, strings);
+          NODE
+
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('README.md')
+          s = p.read_text(encoding='utf-8')
+          s = s.replace('- [ ] 导入并核对上游完整源码', '- [x] 导入上游源码（保留上游原始 README 与 LICENSE 备查）')
+          s = s.replace('- [ ] 保留并核对上游许可证、版权和第三方声明', '- [x] 保留上游 LICENSE 与 README；正式发布前仍需逐项核对第三方声明')
+          s += '\n\n## 上游来源\n\n- Android 上游：zeroyong/CeruMusic-Mobile-Plus\n- 原始项目：timeshiftsauce/CeruMusic\n- 上游导入 commit：' + __import__('os').environ.get('UPSTREAM_SHA', '记录见本次 Actions 日志') + '\n- 原始上游说明：见 [UPSTREAM_README.md](UPSTREAM_README.md) 与 [UPSTREAM_LICENSE](UPSTREAM_LICENSE)。\n'
+          p.write_text(s, encoding='utf-8')
+          PY
+
+      - name: Verify independent package identity
+        run: |
+          grep -q "com.youhuyan.entertainment" capacitor.config.ts
+          grep -q 'applicationId "com.youhuyan.entertainment"' android/app/build.gradle
+          grep -q '<string name="app_name">尤湖沿娱乐</string>' android/app/src/main/res/values/strings.xml
+          test -f UPSTREAM_LICENSE
+          test -f android/gradlew
+
+      - name: Commit imported source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git commit -m "feat: import CeruMusic Mobile Plus as Youhuyan Entertainment"
+          git push origin HEAD:main
