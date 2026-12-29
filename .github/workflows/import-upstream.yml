@@ -226,7 +226,7 @@ jobs:
           p = Path('android/app/src/main/res/values/colors.xml')
           s = p.read_text(encoding='utf-8')
           if 'name="ic_launcher_background"' not in s:
-              s = s.replace('</resources>', '    <color name="ic_launcher_background">#FFFFFF</color>\\n</resources>')
+              s = s.replace('</resources>', '    <color name="ic_launcher_background">#FFFFFF</color>' + chr(10) + '</resources>')
           p.write_text(s, encoding='utf-8')
           p = Path('android/app/src/main/java/com/ceru/music/mobile/OAuthActivity.java')
           s = p.read_text(encoding='utf-8').replace('title.setText("登录澜音");', 'title.setText("登录尤湖沿娱乐");')
