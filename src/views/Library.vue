@@ -330,8 +330,8 @@ function openImport(): void {
             <img class="about-logo" src="/logo.png" alt="" />
             <div class="about-name">尤湖沿娱乐 · YOUHUYAN ENTERTAINMENT</div>
             <p class="sh-sub">
-              基于 CeruMusic v2.3.1 移植的 Android 移动端。沿用澜音 v2 插件协议，
-              由插件提供音乐信息与播放地址，可按你的操作缓存或下载音乐。
+              基于 CeruMusic Mobile Plus 二次开发的 Android 移动端。兼容澜音 v2/v3、MusicFree 与洛雪 LX 插件格式，
+              音乐信息与播放地址由用户自行安装的合规插件提供，可按操作缓存或下载。
             </p>
             <p class="sh-sub">版本 {{ appVersion }} · 插件协议 2.0</p>
             <div class="sh-actions">
