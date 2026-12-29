@@ -48,10 +48,13 @@ function run(command, options = {}) {
 }
 
 function nextMobileVersion(version) {
-  const match = version.match(/^(.*?)(?:-mobile\.(\d+))?$/)
-  if (!match) fail('无法从当前版本 ' + version + ' 生成下一版本')
-  return match[2] ? match[1] + '-mobile.' + (Number(match[2]) + 1) : version + '-mobile.1'
+  const match = version.match(/^(.*-mobile\.)(\d+)$/)
+  if (!match) {
+    fail(`当前版本 ${version} 不是 x.y.z-mobile.N 格式，请用 --version 指定新版本`)
+  }
+  return match[1] + (Number(match[2]) + 1)
 }
+
 function segments(value) {
   return (String(value).replace(/^v/i, '').match(/\d+/g) ?? []).map(Number)
 }
@@ -140,7 +143,7 @@ if (compareVersions(version, currentVersion) <= 0) {
 const tag = 'v' + version
 const notesRelative = `docs/release-${tag}.md`
 
-log('=== 澜音手机版发版 ===')
+log('=== 尤湖沿娱乐 Android 发版 ===')
 log(`当前版本：${currentVersion}`)
 log(`目标版本：${version}（${tag}）`)
 log(`发版说明：${notesRelative}`)
@@ -263,7 +266,7 @@ run(`git push origin ${tag}`)
 log('')
 log('--- 创建 GitHub Release ---')
 run(
-  `gh release create ${tag} "${targetApk}" --title "澜音 · CeruMusic 手机版 ${tag}" --notes-file "${path.join(root, notesRelative)}"`
+  `gh release create ${tag} "${targetApk}" --title "尤湖沿娱乐 ${tag}" --notes-file "${path.join(root, notesRelative)}"`
 )
 
 log('')
@@ -272,5 +275,5 @@ run('npm run build')
 run('npx cap sync android')
 
 log('')
-log(`完成：https://github.com/zeroyong/CeruMusic-Mobile-Plus/releases/tag/${tag}`)
+log(`完成：https://github.com/huqingci1234/youhuyan-entertainment/releases/tag/${tag}`)
 if (sha256) log(`SHA-256：${sha256}`)
