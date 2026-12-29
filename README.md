@@ -2,7 +2,7 @@
 
 尤湖沿娱乐是一个独立的 Android 音乐与音源插件播放器项目，基于公开开源项目进行合规二次开发。
 
-> 当前阶段：项目仓库已建立，正在准备上游源码迁移与品牌适配。此仓库目前不代表已有可安装 APK，也不代表上游代码已经完整导入。
+> 当前阶段：已导入 Android 上游源码并完成独立 applicationId 与应用名称初步适配。当前尚未通过构建验证，也尚未生成可安装 APK。
 
 ## 项目目标
 
@@ -16,7 +16,7 @@
 
 ## 上游项目与致谢
 
-本项目计划以 [zeroyong/CeruMusic-Mobile-Plus](https://github.com/zeroyong/CeruMusic-Mobile-Plus) 为主要 Android 上游基础。该项目基于 [timeshiftsauce/CeruMusic](https://github.com/timeshiftsauce/CeruMusic) 移植并二次开发。
+本项目以 [zeroyong/CeruMusic-Mobile-Plus](https://github.com/zeroyong/CeruMusic-Mobile-Plus) 为主要 Android 上游基础。该项目基于 [timeshiftsauce/CeruMusic](https://github.com/timeshiftsauce/CeruMusic) 移植并二次开发。
 
 上游项目采用 **GNU AGPL-3.0-only**。迁移和修改时将保留原作者版权、许可证及必要的第三方声明；分发修改版本时按 AGPL 要求提供对应完整源代码和许可证信息。具体依赖与资源的许可将在迁移时逐项核对。
 
@@ -26,9 +26,9 @@
 - [x] 确认独立 Android applicationId
 - [x] 导入上游源码（保留上游原始 README 与 LICENSE 备查）
 - [x] 保留上游 LICENSE 与 README；正式发布前仍需逐项核对第三方声明
-- [ ] 修改应用名称、图标、启动页和品牌信息
+- [x] 修改应用名称与独立 applicationId；图标、启动页和其余品牌标识仍待适配
 - [ ] 检查插件市场与插件兼容性
-- [ ] 配置独立 Android 构建
+- [x] 配置独立 Android applicationId 与版本号；构建验证待完成
 - [ ] 构建测试 APK
 - [ ] 建立本项目独立 Release 与更新渠道
 
