@@ -96,6 +96,11 @@ jobs:
             .replace("'CeruMusic-Mobile/' + updateState.currentVersion", "'Youhuyan-Entertainment/' + updateState.currentVersion");
           fs.writeFileSync(updaterPath, updater);
 
+          const gradlePropsPath = 'android/gradle.properties';
+          let gradleProps = fs.readFileSync(gradlePropsPath, 'utf8')
+            .replace(/^android\\.aapt2FromMavenOverride=.*\\r?\\n/m, '');
+          fs.writeFileSync(gradlePropsPath, gradleProps);
+
           const releasePath = 'scripts/release.mjs';
           let release = fs.readFileSync(releasePath, 'utf8');
           const releaseStart = release.indexOf('function nextMobileVersion(version) {');
@@ -136,6 +141,7 @@ jobs:
           grep -q '<string name="app_name">尤湖沿娱乐</string>' android/app/src/main/res/values/strings.xml
           test -f UPSTREAM_LICENSE
           test -f android/gradlew
+          ! grep -q '^android.aapt2FromMavenOverride=' android/gradle.properties
 
       - name: Commit imported source
         run: |
