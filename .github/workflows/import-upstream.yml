@@ -57,6 +57,7 @@ jobs:
           pkg.name = 'youhuyan-entertainment';
           pkg.version = '1.0.0';
           pkg.description = 'YOUHUYAN ENTERTAINMENT - 尤湖沿娱乐 Android player';
+          pkg.scripts['android:apk'] = 'cd android && ./gradlew assembleRelease';
           fs.writeFileSync('package.json', JSON.stringify(pkg, null, 2) + '\n');
 
           const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
@@ -97,13 +98,22 @@ jobs:
 
           const releasePath = 'scripts/release.mjs';
           let release = fs.readFileSync(releasePath, 'utf8');
-          release = release.replace(
-            /function nextMobileVersion\\(version\\) \\{[\\s\\S]*?\\n\\}/,
-            "function nextMobileVersion(version) {\\n  const match = version.match(/^(.*?)(?:-mobile\\\\.(\\\\d+))?$/)\\n  if (!match) fail(\u0060无法从当前版本 \\u0024{version} 生成下一版本\u0060)\\n  return match[2] ? match[1] + '-mobile.' + (Number(match[2]) + 1) : version + '-mobile.1'\\n}"
-          )
+          const oldNext = String.raw`function nextMobileVersion(version) {
+  const match = version.match(/^(.*-mobile\\.)(\\d+)$/)
+  if (!match) {
+    fail(`当前版本 ${version} 不是 x.y.z-mobile.N 格式，请用 --version 指定新版本`)
+  }
+  return match[1] + (Number(match[2]) + 1)
+}`;
+          const newNext = String.raw`function nextMobileVersion(version) {
+  const match = version.match(/^(.*?)(?:-mobile\\.(\\d+))?$/)
+  if (!match) fail('无法从当前版本 ' + version + ' 生成下一版本')
+  return match[2] ? match[1] + '-mobile.' + (Number(match[2]) + 1) : version + '-mobile.1'
+}`;
+          release = release.replace(oldNext, newNext)
             .replace("log('=== 澜音手机版发版 ===')", "log('=== 尤湖沿娱乐 Android 发版 ===')")
-            .replace("CeruMusic-Mobile-\u0024{tag}.apk", "Youhuyan-Entertainment-\u0024{tag}.apk")
-            .replace("澜音 · CeruMusic 手机版 \u0024{tag}", "尤湖沿娱乐 \u0024{tag}")
+            .replace("CeruMusic-Mobile-${tag}.apk", "Youhuyan-Entertainment-${tag}.apk")
+            .replace("澜音 · CeruMusic 手机版 ${tag}", "尤湖沿娱乐 ${tag}")
             .replace("https://github.com/zeroyong/CeruMusic-Mobile-Plus/releases/tag/", "https://github.com/huqingci1234/youhuyan-entertainment/releases/tag/");
           fs.writeFileSync(releasePath, release);
           NODE
