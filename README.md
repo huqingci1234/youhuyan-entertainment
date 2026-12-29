@@ -43,3 +43,11 @@
 - 原始项目：timeshiftsauce/CeruMusic
 - 上游导入 commit：7388d95fa93cf41e626766da06f42989dbeb2183
 - 原始上游说明：见 [UPSTREAM_README.md](UPSTREAM_README.md) 与 [UPSTREAM_LICENSE](UPSTREAM_LICENSE)。
+
+
+## 上游来源
+
+- Android 上游：zeroyong/CeruMusic-Mobile-Plus
+- 原始项目：timeshiftsauce/CeruMusic
+- 上游导入 commit：7388d95fa93cf41e626766da06f42989dbeb2183
+- 原始上游说明：见 [UPSTREAM_README.md](UPSTREAM_README.md) 与 [UPSTREAM_LICENSE](UPSTREAM_LICENSE)。
