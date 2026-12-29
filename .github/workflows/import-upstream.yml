@@ -97,8 +97,10 @@ jobs:
           fs.writeFileSync(updaterPath, updater);
 
           const gradlePropsPath = 'android/gradle.properties';
-          let gradleProps = fs.readFileSync(gradlePropsPath, 'utf8')
-            .replace(/^android\\.aapt2FromMavenOverride=.*\\r?\\n/m, '');
+          let gradleProps = fs.readFileSync(gradlePropsPath, 'utf8');
+          gradleProps = gradleProps.split(/\\r?\\n/)
+            .filter(line => !line.startsWith('android.aapt2FromMavenOverride='))
+            .join('\\n') + '\\n';
           fs.writeFileSync(gradlePropsPath, gradleProps);
 
           const releasePath = 'scripts/release.mjs';
